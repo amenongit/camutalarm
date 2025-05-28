@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="qt_build_badge">images/Badge_Built_with_Qt_Pine_RGB.svg</file>
+        <file alias="camutalarm_64">images/camutalarm_64.png</file>
+    </qresource>
+    <qresource prefix="/markdowns">
+        <file>README.md</file>
+    </qresource>
+</RCC>
