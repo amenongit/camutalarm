@@ -2,6 +2,8 @@
 
 A barebones alarm: gets frames from local (web)camera and plays sound when difference between last frame and base frame exceeds threshold, kind of motion detection. Built with [Qt](https://www.qt.io).
 
+![screenshot](/images/screenshot.gif)
+
 ## Details
 
 * Difference is averaged over all pixels of the frame; for each pixel, in turn, it is (|R<sub>i</sub> - r<sub>i</sub>| + |G<sub>i</sub> - g<sub>i</sub>| + |B<sub>i</sub> - b<sub>i</sub>|) / 3.

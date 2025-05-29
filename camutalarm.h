@@ -32,8 +32,8 @@ along with Camutalarm. If not, see https://www.gnu.org/licenses/.
 #include <QVideoSink>
 
 #define APP_NAME    ("Camutalarm")
-#define APP_VERSION ("0.96.0")
-#define APP_DATE    ("2025.05.28")
+#define APP_VERSION ("0.96.2")
+#define APP_DATE    ("2025.05.29")
 #define APP_LICENSE ("GPLv3+")
 #define ORG_DOMAIN  ("github.com/amenongit")
 #define ORG_NAME    ("Ame🇺🇦Non")
