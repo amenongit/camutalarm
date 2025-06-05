@@ -30,6 +30,10 @@ Nowadays such a program looks like it could have been written entirely by AI (LL
 
 Before adding functionality, — email notifications, remote access, you name it, — consider existing applications that have it all already: [Yawcam](https://yawcam.com), [Security Eye](https://www.security-eye-software.com), ...
 
+## Icon
+
+Original: https://shmector.com/free-vector/animals/snake_eye_icon/8-0-1264
+
 ## License
 
 Camutalarm is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
