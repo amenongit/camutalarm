@@ -1,7 +1,7 @@
 /*
 Camutalarm - a barebones alarm: gets frames from local (web)camera and plays
-sound when difference between last frame and base frame exceeds threshold,
-kind of motion detection.
+sound when difference between last frame and base frame exceeds threshold
+(kind of motion detection) or camera becomes disconnected.
 
 Copyright (c) 2025 Ame🇺🇦Non (github.com/amenongit)
 
@@ -71,7 +71,11 @@ Camutalarm::Camutalarm(QWidget *parent)
     this->captureSession.setCamera(&this->camera);
     this->captureSession.setVideoOutput(&this->videoSink);
 
+    this->nCamLoss = 0;
+
     this->camera.start();
+
+    this->timer.setInterval(DEF_CAM_LOSS_TIMEOUT);
 
     ui->btnToggleAlarm->setFocus();
 
@@ -86,11 +90,14 @@ Camutalarm::Camutalarm(QWidget *parent)
     connect(ui->prbDifference, &QProgressBar::valueChanged, this, &Camutalarm::changedDifference);
     connect(ui->sldThreshold, &QSlider::valueChanged, this, &Camutalarm::changedThreshold);
     connect(ui->sldThreshold, &QSlider::sliderReleased, this, &Camutalarm::released_ThresholdSlider);
-    connect(ui->cmbCamera, &QComboBox::currentIndexChanged, this, &Camutalarm::changeCamera);
+    connect(ui->cmbCamera, &QComboBox::currentIndexChanged, this, &Camutalarm::changeCamera);    
     connect(ui->rdbDispBase, &QRadioButton::toggled, this, &Camutalarm::toggledRenderBase);
     connect(ui->rdbDispLast, &QRadioButton::toggled, this, &Camutalarm::toggledRenderLast);
     connect(ui->rdbDispDiff, &QRadioButton::toggled, this, &Camutalarm::toggledRenderDiff);
     connect(ui->btnSoundFile, &QPushButton::clicked, this, &Camutalarm::selectSoundFile);
+    connect(&this->timer, &QTimer::timeout, this, &Camutalarm::timeoutedCam);
+
+    this->timer.start();
 
     this->loadSettings();
 
@@ -100,6 +107,10 @@ Camutalarm::Camutalarm(QWidget *parent)
 Camutalarm::~Camutalarm()
 {
     this->saveSettings();
+
+    this->timer.stop();
+
+    this->camera.stop();
 
     delete this->frameRendered;
     delete this->frameBase;
@@ -168,7 +179,7 @@ void Camutalarm::getNewFrame(const QVideoFrame &frame) {
 
     if (ui->btnToggleAlarm->isChecked()) {
         if (difference > ui->sldThreshold->value()) {
-            this->appendLog("ALARM");
+            this->appendLog("ALARM: MOTION");
             ui->btnToggleAlarm->toggle();
             this->mediaPlayer.play();  
         }
@@ -178,6 +189,8 @@ void Camutalarm::getNewFrame(const QVideoFrame &frame) {
     ui->lblFrame->setPixmap(pixmap);
 
     this->setSoundCaption();
+
+    this->nCamLoss = 0;
 }
 
 void Camutalarm::toggledAlarm()
@@ -186,16 +199,18 @@ void Camutalarm::toggledAlarm()
         this->mediaPlayer.stop();
     }
 
+    this->nCamLoss = 0;
+
     if (ui->btnToggleAlarm->isChecked()) {
         ui->btnToggleAlarm->setText("👁 👁 👁 👁 👁 👁 👁");
         ui->btnToggleAlarm->setStyleSheet("background-color: red;");
         ui->lblFrame->setStyleSheet("border: 3px solid red;");
-        this->appendLog("Alarm set");
+        this->appendLog("Set alarm");
     } else {
         ui->btnToggleAlarm->setText("―  ―  ―  ―  ―  ―  ―");
         ui->btnToggleAlarm->setStyleSheet("background-color: green;");
         ui->lblFrame->setStyleSheet("border: 3px solid green;");
-        this->appendLog("Alarm unset");
+        this->appendLog("Unset alarm");
     }
 }
 
@@ -208,29 +223,49 @@ void Camutalarm::changedThreshold(int value) {
 }
 
 void Camutalarm::released_ThresholdSlider() {
-    this->appendLog(QString("Threshold set to ") + QString::number(ui->sldThreshold->value()));
+    this->appendLog(QString("Set threshold to ") + QString::number(ui->sldThreshold->value()));
 }
 
 void Camutalarm::changeCamera(int index) {
     this->camera.setCameraDevice(this->cameraDevices[index]);
-    this->appendLog(QString("Camera set to ") + this->cameraDevices[index].description());
+    this->nCamLoss = 0;
+    if (ui->btnToggleAlarm->isChecked()) {
+        ui->btnToggleAlarm->toggle();
+    }
+    this->appendLog(QString("Set camera to ") + this->cameraDevices[index].description());
+}
+
+void Camutalarm::timeoutedCam() {
+    this->nCamLoss++;
+    if (this->nCamLoss == 2) {
+        this->appendLog(QString("Lost camera"));
+        if (ui->btnToggleAlarm->isChecked()) {
+            this->appendLog("ALARM: LOSS");
+            ui->btnToggleAlarm->toggle();
+            ui->btnToggleAlarm->setText("?    ?    ?    ?    ?    ?    ?");
+            ui->btnToggleAlarm->setStyleSheet("background-color: yellow;");
+            ui->lblFrame->setStyleSheet("border: 3px solid yellow;");
+            this->mediaPlayer.play();
+        }
+    }
+    this->setSoundCaption();
 }
 
 void Camutalarm::toggledRenderBase(bool checked) {
     if (checked) {
-        this->appendLog("Display mode set to Base");
+        this->appendLog("Set display mode to Base");
     }
 }
 
 void Camutalarm::toggledRenderLast(bool checked) {
     if (checked) {
-        this->appendLog("Display mode set to Last");
+        this->appendLog("Set display mode to Last");
     }
 }
 
 void Camutalarm::toggledRenderDiff(bool checked) {
     if (checked) {
-        this->appendLog("Display mode set to Difference");
+        this->appendLog("Set display mode to Difference");
     }
 }
 
@@ -252,7 +287,7 @@ void Camutalarm::setSoundFile(const QString& filePath) {
     }
     this->mediaPlayer.setSource(QUrl::fromLocalFile(filePath));
     this->setSoundCaption();
-    this->appendLog(QString("Sound file set to ") + filePath);
+    this->appendLog(QString("Set sound file to ") + filePath);
 }
 
 void Camutalarm::saveSettings() {

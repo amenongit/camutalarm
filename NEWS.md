@@ -1,3 +1,9 @@
+Version 0.98.0 (2025.10.30)
+---------------------------
+
+* If set, alarm is also triggered when there are no new frames for more than 7 sec (e.g. camera disconnected).
+
+
 Version 0.96.4 (2025.06.05)
 ---------------------------
 

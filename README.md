@@ -1,6 +1,6 @@
 # Camutalarm
 
-A barebones alarm: gets frames from local (web)camera and plays sound when difference between last frame and base frame exceeds threshold, kind of motion detection. Built with [Qt](https://www.qt.io).
+A barebones alarm: gets frames from local (web)camera and plays sound when difference between last frame and base frame exceeds threshold (kind of motion detection) or camera becomes disconnected. Built with [Qt](https://www.qt.io).
 
 ![screenshot](/images/screenshot.gif)
 
@@ -11,6 +11,8 @@ A barebones alarm: gets frames from local (web)camera and plays sound when diffe
 * "Base frame" is the one taken at the instant the alarm is set.
 
 * When the alarm is triggered, it becomes unset.
+
+* If set, alarm is also triggered when there are no new frames from camera for more than 7 sec.
 
 * You can specify the threshold and the sound file to be played.
 

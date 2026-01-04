@@ -1,7 +1,7 @@
 /*
 Camutalarm - a barebones alarm: gets frames from local (web)camera and plays
-sound when difference between last frame and base frame exceeds threshold,
-kind of motion detection.
+sound when difference between last frame and base frame exceeds threshold
+(kind of motion detection) or camera becomes disconnected.
 
 Copyright (c) 2025 Ame🇺🇦Non (github.com/amenongit)
 

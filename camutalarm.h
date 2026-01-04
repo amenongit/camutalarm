@@ -1,7 +1,7 @@
 /*
 Camutalarm - a barebones alarm: gets frames from local (web)camera and plays
-sound when difference between last frame and base frame exceeds threshold,
-kind of motion detection.
+sound when difference between last frame and base frame exceeds threshold
+(kind of motion detection) or camera becomes disconnected.
 
 Copyright (c) 2025 Ame🇺🇦Non (github.com/amenongit)
 
@@ -29,11 +29,12 @@ along with Camutalarm. If not, see https://www.gnu.org/licenses/.
 #include <QMainWindow>
 #include <QMediaCaptureSession>
 #include <QMediaPlayer>
+#include <QTimer>
 #include <QVideoSink>
 
 #define APP_NAME    ("Camutalarm")
-#define APP_VERSION ("0.96.4")
-#define APP_DATE    ("2025.06.05")
+#define APP_VERSION ("0.98.0")
+#define APP_DATE    ("2025.10.30")
 #define APP_LICENSE ("GPLv3+")
 #define ORG_DOMAIN  ("github.com/amenongit")
 #define ORG_NAME    ("Ame🇺🇦Non")
@@ -42,6 +43,7 @@ along with Camutalarm. If not, see https://www.gnu.org/licenses/.
 
 #define DEF_SOUND_FILE_PATH ("./sounds/alarm.ogg")
 #define DEF_THRESHOLD (20)
+#define DEF_CAM_LOSS_TIMEOUT (7000)
 
 inline unsigned int uabs(unsigned int a, unsigned int b);
 inline unsigned int colorDifference(QRgb c1, QRgb c2);
@@ -67,6 +69,7 @@ private slots:
     void getNewFrame(const QVideoFrame &frame);
     void released_ThresholdSlider();
     void selectSoundFile();
+    void timeoutedCam();
     void toggledAlarm();
     void toggledRenderBase(bool checked);
     void toggledRenderLast(bool checked);
@@ -78,6 +81,8 @@ private:
     int fWidth;
     int fHeight;
 
+    int nCamLoss;
+
     QImage* frameBase;
     QImage* frameRendered;
 
@@ -88,6 +93,8 @@ private:
     QMediaCaptureSession captureSession;
     QMediaPlayer mediaPlayer;
     QVideoSink videoSink;
+
+    QTimer timer;
 
     void setSoundCaption();
     void setSoundFile(const QString& filePath);
