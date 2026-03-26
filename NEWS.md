@@ -1,3 +1,9 @@
+Version 0.100.0 (2026.01.04)
+---------------------------
+
+* Shrank (almost) everything's size to 3/4 of the original.
+
+
 Version 0.98.0 (2025.10.30)
 ---------------------------
 

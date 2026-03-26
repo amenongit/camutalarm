@@ -3,7 +3,7 @@ Camutalarm - a barebones alarm: gets frames from local (web)camera and plays
 sound when difference between last frame and base frame exceeds threshold
 (kind of motion detection) or camera becomes disconnected.
 
-Copyright (c) 2025 Ame🇺🇦Non (github.com/amenongit)
+Copyright (c) 2025-2026 Ame🇺🇦Non (github.com/amenongit)
 
 Camutalarm is free software: you can redistribute it and/or
 modify it under the terms of the GNU GeneralPublic License

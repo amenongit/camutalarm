@@ -3,7 +3,7 @@ Camutalarm - a barebones alarm: gets frames from local (web)camera and plays
 sound when difference between last frame and base frame exceeds threshold
 (kind of motion detection) or camera becomes disconnected.
 
-Copyright (c) 2025 Ame🇺🇦Non (github.com/amenongit)
+Copyright (c) 2025-2026 Ame🇺🇦Non (github.com/amenongit)
 
 Camutalarm is free software: you can redistribute it and/or
 modify it under the terms of the GNU GeneralPublic License
@@ -33,8 +33,8 @@ along with Camutalarm. If not, see https://www.gnu.org/licenses/.
 #include <QVideoSink>
 
 #define APP_NAME    ("Camutalarm")
-#define APP_VERSION ("0.98.0")
-#define APP_DATE    ("2025.10.30")
+#define APP_VERSION ("0.100.0")
+#define APP_DATE    ("2026.01.04")
 #define APP_LICENSE ("GPLv3+")
 #define ORG_DOMAIN  ("github.com/amenongit")
 #define ORG_NAME    ("Ame🇺🇦Non")
